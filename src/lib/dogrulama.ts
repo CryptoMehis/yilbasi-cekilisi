@@ -25,7 +25,6 @@ export type DogrulamaSonucu =
   | { tamam: true; deger: CekilisGirdisi }
   | { tamam: false; hata: HataKodu };
 
-// eslint-disable-next-line no-control-regex
 const KONTROL = /[\u0000-\u001f\u007f-\u009f]/g;
 
 export function isimTemizle(s: string): string {
