@@ -2,7 +2,6 @@ import { Redis } from "@upstash/redis";
 import {
   BEKLEME_ESIK,
   BEKLEME_ILK_MS,
-  BEKLEME_UST_MS,
   TTL_SN,
   type CekilisKaydi,
   type Depo,
@@ -21,7 +20,7 @@ redis.call('HSET', KEYS[1], 'acilis', ARGV[2], 'pinHash', ARGV[1])
 return 1
 `;
 
-// ARGV: simdi, esik, ilkMs, ustMs
+// ARGV: simdi, esik, ilkMs
 const DENEME_BASLAT = `
 if redis.call('EXISTS', KEYS[1]) == 0 then return {'devam', '0'} end
 local simdi = tonumber(ARGV[1])
@@ -30,7 +29,7 @@ if bitis > simdi then return {'bekle', string.format('%.0f', bitis)} end
 local a = redis.call('HINCRBY', KEYS[1], 'ardisikYanlis', 1)
 local esik = tonumber(ARGV[2])
 if a % esik == 0 then
-  local sure = math.min(tonumber(ARGV[3]) * (2 ^ (a / esik - 1)), tonumber(ARGV[4]))
+  local sure = tonumber(ARGV[3]) * (2 ^ (a / esik - 1))
   redis.call('HSET', KEYS[1], 'beklemeBitis', string.format('%.0f', simdi + sure))
 end
 return {'devam', '0'}
@@ -146,7 +145,7 @@ export class RedisDepo implements Depo {
     const s = (await this.redis.eval(
       DENEME_BASLAT,
       [kAnahtar(id)],
-      [String(simdi), String(BEKLEME_ESIK), String(BEKLEME_ILK_MS), String(BEKLEME_UST_MS)],
+      [String(simdi), String(BEKLEME_ESIK), String(BEKLEME_ILK_MS)],
     )) as [string, string];
     if (s[0] === "bekle") return { durum: "bekle", bitis: Number(s[1]) };
     return { durum: "devam" };

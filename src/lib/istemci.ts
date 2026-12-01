@@ -10,7 +10,12 @@ export async function postJson<T>(yol: string, govde: unknown): Promise<{ durumK
 
 /** URL'nin `#` kısmındaki anahtar; sunucuya hiç gitmez. */
 export function hashOku(): string {
-  return typeof location === "undefined" ? "" : decodeURIComponent(location.hash.slice(1));
+  if (typeof location === "undefined") return "";
+  try {
+    return decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return ""; // mesajlaşma uygulaması linki bozmuşsa "link geçersiz" ekranı gösterilir
+  }
 }
 
 export function kisiLinki(katilimciId: string, anahtar: string): string {

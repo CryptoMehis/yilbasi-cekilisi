@@ -20,7 +20,8 @@ yalnızca **kendi** kime alacağını görür. Organizatör de dahil hiç kimse 
 - **PIN sıfırlanamaz.** Sıfırlama olsaydı organizatör linki sıfırlayıp gizlice bakabilirdi.
   PIN'i ve ismi unutan olursa organizatör yeni bir çekiliş yapar.
 - **Deneme sınırı.** 5 yanlış PIN'den sonra 15 dakika bekleme gelir; her 5 yanlışta süre
-  ikiye katlanır (en çok 24 saat). 4 haneli PIN bu hızla tahmin edilemez.
+  ikiye katlanır (30 dk, 1 sa, 2 sa…). 60 gün boyunca en fazla ~65 tahmin yapılabilir.
+  Yine de 1234, 0000 ya da doğum yılı gibi kolay PIN'ler seçmeyin.
 - **Eşleşmeler şifreli saklanır.** Her kişinin alıcısı, o kişinin linkindeki anahtarla
   AES-256-GCM ile şifrelenir. İsim uzunluğu dolguyla gizlenir. Veritabanına bakan biri
   yalnızca isimleri ve anlamsız şifreli metin görür.

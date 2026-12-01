@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rastgeleKimlik } from "../sifre";
-import { BEKLEME_ILK_MS, BEKLEME_UST_MS, type CekilisKaydi, type Depo, type KatilimciKaydi } from "./tipler";
+import { BEKLEME_ILK_MS, type CekilisKaydi, type Depo, type KatilimciKaydi } from "./tipler";
 
 function ornek(kisi = 3): { c: CekilisKaydi; k: KatilimciKaydi[] } {
   const cekilisId = rastgeleKimlik();
@@ -68,7 +68,7 @@ export function depoSozlesmesi(ad: string, yeniDepo: () => Depo) {
       expect(sonuclar.filter(Boolean)).toHaveLength(1);
     });
 
-    it("5. denemede bekleme başlar, sonra katlanır ve 24 saati aşmaz", async () => {
+    it("5. denemede bekleme başlar ve her 5 yanlışta üst sınırsız katlanır", async () => {
       const d = yeniDepo();
       const { c, k } = ornek();
       await d.kaydet(c, k);
@@ -88,7 +88,8 @@ export function depoSozlesmesi(ad: string, yeniDepo: () => Depo) {
       }
       const son = await d.denemeBaslat(id, simdi);
       expect(son.durum).toBe("bekle");
-      if (son.durum === "bekle") expect(son.bitis - simdi).toBeLessThanOrEqual(BEKLEME_UST_MS);
+      // 10. tur: 15 dk × 2^9 = 128 saat (24 saatlik bir tavan olmamalı)
+      if (son.durum === "bekle") expect(son.bitis - simdi).toBe(BEKLEME_ILK_MS * 2 ** 9);
     });
 
     it("eşzamanlı deneme seli beklemeyi atlatamaz", async () => {

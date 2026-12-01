@@ -20,7 +20,7 @@
 - Eşleşmenin düz hali hiçbir yere yazılmaz, loglanmaz, API'den (kişinin kendi alıcısı dışında) dönmez.
 - Sınırlar: 3–50 kişi; isim 1–40 karakter; başlık 0–60 karakter; PIN tam 4 rakam.
 - Tüm Redis anahtarlarına 60 gün TTL (`5_184_000` sn).
-- PIN beklemesi: her 5 ardışık yanlışta bekleme; ilki 15 dk, sonra ikiye katlanır, üst sınır 24 saat.
+- PIN beklemesi: her 5 ardışık yanlışta bekleme; ilki 15 dk, sonra ikiye katlanır, üst sınır yok (son incelemede 24 saatlik tavan spec'e aykırı bulunup kaldırıldı).
 - Oluşturma sınırı: IP başına saatte 10.
 - Kalıcı kilit YOK, PIN sıfırlama YOK, dilek/bütçe/not alanı YOK.
 - Üretimde (`process.env.VERCEL` tanımlı) Redis env yoksa bellek içi depoya düşülmez → hata fırlatılır.

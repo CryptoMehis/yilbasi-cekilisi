@@ -1,16 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { hashOku, postJson } from "@/lib/istemci";
-import { HATA_METNI, METIN, tarihYaz } from "@/lib/metinler";
+import { yanitiIsle, type Ekran } from "@/lib/kisiEkrani";
+import { METIN, tarihYaz } from "@/lib/metinler";
 import type { AcSonucu } from "@/lib/servis";
-
-type Ekran =
-  | { tur: "yukleniyor" }
-  | { tur: "gecersiz" }
-  | { tur: "pin-belirle"; baslik: string }
-  | { tur: "pin-gir"; baslik: string; acilis: string; toplamYanlis: number }
-  | { tur: "goster"; sonuc: Extract<AcSonucu, { durum: "goster" }> };
 
 const pinAlani =
   "w-full rounded-sm bg-kagit px-4 py-3 text-center text-3xl tracking-[0.5em] text-murekkep placeholder:text-murekkep/30";
@@ -21,6 +15,8 @@ export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
   const [pin2, setPin2] = useState("");
   const [uyari, setUyari] = useState<string | null>(null);
   const [gonderiliyor, setGonderiliyor] = useState(false);
+  const ekranRef = useRef(ekran);
+  const istekSuruyor = useRef(false);
 
   const istek = useCallback(
     async (ek: { pin?: string; yeniPin?: string }) => {
@@ -29,45 +25,22 @@ export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
         setEkran({ tur: "gecersiz" });
         return;
       }
+      if (istekSuruyor.current) return;
+      istekSuruyor.current = true;
       setGonderiliyor(true);
+      let yanit: Parameters<typeof yanitiIsle>[1];
       try {
-        const { durumKodu, veri } = await postJson<AcSonucu>("/api/ac", { katilimciId, anahtar, ...ek });
-        if (durumKodu !== 200) {
-          setEkran({ tur: "gecersiz" });
-          return;
-        }
-        setUyari(null);
-        switch (veri.durum) {
-          case "gecersiz":
-            setEkran({ tur: "gecersiz" });
-            break;
-          case "pin-belirle":
-            setEkran({ tur: "pin-belirle", baslik: veri.baslik });
-            break;
-          case "pin-gerekli":
-            setEkran({ tur: "pin-gir", baslik: veri.baslik, acilis: veri.acilis, toplamYanlis: veri.toplamYanlis });
-            break;
-          case "goster":
-            setEkran({ tur: "goster", sonuc: veri });
-            break;
-          case "pin-bicim":
-            setUyari(METIN.pinBicim);
-            break;
-          case "yanlis":
-            setPin("");
-            setUyari(veri.bekleme ? METIN.bekle(tarihYaz(veri.bekleme)) : METIN.pinYanlis);
-            setEkran((e) => (e.tur === "pin-gir" ? { ...e, toplamYanlis: veri.toplamYanlis } : e));
-            break;
-          case "bekle":
-            setPin("");
-            setUyari(METIN.bekle(tarihYaz(veri.bitis)));
-            break;
-        }
+        yanit = await postJson<AcSonucu>("/api/ac", { katilimciId, anahtar, ...ek });
       } catch {
-        setUyari(HATA_METNI.ag);
-      } finally {
-        setGonderiliyor(false);
+        yanit = "ag-hatasi";
       }
+      const g = yanitiIsle(ekranRef.current, yanit);
+      ekranRef.current = g.ekran;
+      setEkran(g.ekran);
+      setUyari(g.uyari);
+      if (g.pinTemizle) setPin("");
+      istekSuruyor.current = false;
+      setGonderiliyor(false);
     },
     [katilimciId],
   );
@@ -80,6 +53,20 @@ export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
   const yalnizRakam = (s: string) => s.replace(/[^0-9]/g, "").slice(0, 4);
 
   if (ekran.tur === "yukleniyor") return <p className="text-kagit/70">Yükleniyor…</p>;
+
+  if (ekran.tur === "hata") {
+    return (
+      <div className="space-y-6">
+        <h1 className="text-3xl font-extrabold">Bağlanılamadı</h1>
+        <p role="alert" className="text-lg text-kagit/85">
+          {ekran.metin}
+        </p>
+        <button type="button" onClick={() => void istek({})} disabled={gonderiliyor} className="dugme">
+          Tekrar dene
+        </button>
+      </div>
+    );
+  }
 
   if (ekran.tur === "gecersiz") {
     return (

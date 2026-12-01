@@ -47,11 +47,13 @@ export interface Depo {
 export const TTL_SN = 5_184_000; // 60 gün
 export const BEKLEME_ESIK = 5;
 export const BEKLEME_ILK_MS = 15 * 60_000;
-export const BEKLEME_UST_MS = 24 * 3_600_000;
 
-/** `ardisik` eşiğin katıysa başlayacak bekleme süresi (ms), değilse 0. */
+/**
+ * `ardisik` eşiğin katıysa başlayacak bekleme süresi (ms), değilse 0. Üst sınır yok:
+ * 15 dk, 30 dk, 1 sa, 2 sa… 60 günlük ömür boyunca toplam ~65 tahmin yapılabilir.
+ */
 export function beklemeSuresi(ardisik: number): number {
   if (ardisik <= 0 || ardisik % BEKLEME_ESIK !== 0) return 0;
   const kat = ardisik / BEKLEME_ESIK - 1;
-  return Math.min(BEKLEME_ILK_MS * 2 ** kat, BEKLEME_UST_MS);
+  return BEKLEME_ILK_MS * 2 ** kat;
 }
