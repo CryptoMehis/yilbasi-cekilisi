@@ -1,22 +1,40 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-nar: #4a0e1a;
-  --color-nar-koyu: #33080f;
-  --color-nar-acik: #6e1a2b;
+  --color-cam: #14402e;
+  --color-cam-koyu: #0c2a1e;
+  --color-nar: #b81d34;
   --color-kagit: #fff8ea;
   --color-kagit-golge: #ecdfc4;
-  --color-altin: #e3b04b;
-  --color-cam: #1f4d3a;
+  --color-altin: #e9b949;
   --color-murekkep: #2b1a12;
   --font-sans: var(--font-bricolage);
   --font-el: var(--font-caveat);
 }
 
+/* Çam yeşili zemin üstünde seyrek kar taneleri. */
 body {
-  background: var(--color-nar);
+  background-color: var(--color-cam);
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.22) 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgb(255 255 255 / 0.12) 1.1px, transparent 1.7px),
+    radial-gradient(circle, rgb(255 255 255 / 0.07) 0.9px, transparent 1.4px);
+  background-size: 173px 131px, 89px 107px, 47px 59px;
+  background-position: 31px 17px, 7px 61px, 23px 4px;
   color: var(--color-kagit);
   font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+/* Sayfanın tepesinde şeker kamışı şeridi. */
+body::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-nar) 0 12px,
+    var(--color-kagit) 12px 24px
+  );
 }
 
 :focus-visible {
@@ -42,6 +60,7 @@ body {
 
 .dugme {
   background: var(--color-altin);
+  box-shadow: 0 2px 0 #a9802b;
   color: var(--color-murekkep);
   font-weight: 700;
   border-radius: 999px;

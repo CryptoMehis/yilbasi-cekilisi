@@ -152,7 +152,7 @@ export function OlusturmaFormu() {
               aria-label={etiket}
               value={deger}
               onChange={(e) => ayarla(e.target.value === "" ? "" : Number(e.target.value))}
-              className="min-w-0 flex-1 rounded-sm border border-kagit/30 bg-nar-koyu px-2 py-2"
+              className="min-w-0 flex-1 rounded-sm border border-kagit/30 bg-cam-koyu px-2 py-2"
             >
               <option value="">{i === 0 ? "Kişi seç" : "ile"}</option>
               {dolu.map((s) => (
@@ -192,7 +192,7 @@ export function OlusturmaFormu() {
       </fieldset>
 
       {hata && (
-        <p role="alert" className="rounded-sm border-l-4 border-altin bg-nar-koyu px-4 py-3">
+        <p role="alert" className="rounded-sm border-l-4 border-altin bg-cam-koyu px-4 py-3">
           {hata}
         </p>
       )}

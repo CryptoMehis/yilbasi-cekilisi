@@ -82,7 +82,7 @@ export function YonetimPaneli({ cekilisId }: { cekilisId: string }) {
         </p>
       </header>
 
-      <p className="rounded-sm border-l-4 border-altin bg-nar-koyu px-4 py-3">
+      <p className="rounded-sm border-l-4 border-altin bg-cam-koyu px-4 py-3">
         <strong className="font-bold">{METIN.yonetimUyarisi}</strong> Bu sayfanın adresini yer imlerine ekle ya da
         kendine gönder. Linkler kişiye özeldir; başkasının linkini açma, açılış kaydedilir.
       </p>

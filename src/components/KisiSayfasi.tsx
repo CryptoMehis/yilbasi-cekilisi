@@ -102,7 +102,7 @@ export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
           </p>
         </div>
         {sonuc.ilkKez ? (
-          <p className="rounded-sm border-l-4 border-altin bg-nar-koyu px-4 py-3">{METIN.ilkAcilisNotu}</p>
+          <p className="rounded-sm border-l-4 border-altin bg-cam-koyu px-4 py-3">{METIN.ilkAcilisNotu}</p>
         ) : (
           <p className="text-kagit/80">{METIN.oncedenAcildi(tarihYaz(sonuc.acilis))}</p>
         )}
@@ -169,7 +169,7 @@ export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
     <form onSubmit={gonder} className="space-y-6">
       {ekran.baslik && <p className="text-lg text-kagit/80">{ekran.baslik}</p>}
       <h1 className="text-4xl font-extrabold tracking-tight">PIN&apos;ini gir</h1>
-      <p className="rounded-sm border-l-4 border-altin bg-nar-koyu px-4 py-3">
+      <p className="rounded-sm border-l-4 border-altin bg-cam-koyu px-4 py-3">
         {METIN.oncedenAcildi(tarihYaz(ekran.acilis))}
       </p>
       {ekran.toplamYanlis > 0 && <p className="text-altin">{METIN.yanlisDenemeler(ekran.toplamYanlis)}</p>}
