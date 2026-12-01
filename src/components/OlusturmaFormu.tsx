@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { SINIR, type HataKodu } from "@/lib/dogrulama";
 import { postJson, yonetimLinki } from "@/lib/istemci";
@@ -204,6 +205,13 @@ export function OlusturmaFormu() {
         </button>
         <p className="mt-3 text-sm text-kagit/70">
           {m.form.sonraNot}
+        </p>
+        <p className="mt-2 text-sm text-kagit/70">
+          {m.form.onay[0]}
+          <Link href="/kosullar" className="underline">
+            {m.form.onay[1]}
+          </Link>
+          {m.form.onay[2]}
         </p>
       </div>
     </form>

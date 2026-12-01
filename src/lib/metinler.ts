@@ -11,6 +11,7 @@ const tr = {
   siteAdi: "Yılbaşı Çekilişi",
   siteAciklama: "Kimin kime hediye alacağını yalnızca kişinin kendisinin bildiği yılbaşı çekilişi.",
   kaynakKodu: "Kaynak kodu GitHub'da",
+  kosullarLinki: "Kullanım şartları ve gizlilik",
   dilDugmesi: { metin: "English", etiket: "Switch to English" },
   yukleniyor: "Yükleniyor…",
   sayfaBasligi: { yonetim: "Çekiliş yönetimi", kisi: "Çekiliş sonucun" },
@@ -55,6 +56,7 @@ const tr = {
     cekilisiYap: "Çekilişi yap",
     cekiliyor: "Çekiliyor…",
     sonraNot: "Sonra her kişiye özel bir link alacaksın. Kimin kime çıktığını sen de göremezsin.",
+    onay: ["Çekilişi yaparak ", "kullanım şartlarını", " kabul etmiş ve listedeki herkesin katılmayı kabul ettiğini onaylamış olursun."],
   },
   panel: {
     varsayilanBaslik: "Çekiliş hazır",
@@ -107,6 +109,7 @@ const en: Sozluk = {
   siteAdi: "Secret Santa",
   siteAciklama: "A Secret Santa draw where only you know who you are buying a gift for.",
   kaynakKodu: "Source code on GitHub",
+  kosullarLinki: "Terms and privacy",
   dilDugmesi: { metin: "Türkçe", etiket: "Türkçeye geç" },
   yukleniyor: "Loading…",
   sayfaBasligi: { yonetim: "Manage draw", kisi: "Your draw" },
@@ -151,6 +154,7 @@ const en: Sozluk = {
     cekilisiYap: "Make the draw",
     cekiliyor: "Drawing…",
     sonraNot: "Next you get a private link for each person. You will not see who drew whom either.",
+    onay: ["By making the draw you accept the ", "terms of use", " and confirm that everyone on the list agreed to take part."],
   },
   panel: {
     varsayilanBaslik: "Your draw is ready",

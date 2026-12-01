@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat } from "next/font/google";
+import Link from "next/link";
 import { DilDugmesi } from "@/components/DilDugmesi";
 import { DilSaglayici } from "@/components/DilSaglayici";
 import { ReklamAlanlari } from "@/components/ReklamAlanlari";
@@ -40,7 +41,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <ReklamAlanlari m={m} yer="yanlar" />
           <main className="mx-auto w-full max-w-[560px] flex-1 px-4 py-8 sm:py-12">{children}</main>
           <ReklamAlanlari m={m} yer="alt" />
-          <footer className="mx-auto w-full max-w-[560px] px-4 pb-8 text-sm text-kagit/60">
+          <footer className="mx-auto flex w-full max-w-[560px] flex-wrap gap-x-5 gap-y-1 px-4 pb-8 text-sm text-kagit/60">
+            <Link className="underline" href="/kosullar">
+              {m.kosullarLinki}
+            </Link>
             <a className="underline" href="https://github.com/CryptoMehis/yilbasi-cekilisi">
               {m.kaynakKodu}
             </a>
