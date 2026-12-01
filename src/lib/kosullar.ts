@@ -43,7 +43,7 @@ const tr: Kosullar = {
     {
       baslik: "5. Kişisel veriler (KVKK ve GDPR)",
       paragraflar: [
-        "İşlenen veriler: çekilişin adı, katılımcı adları, şifreli eşleşme bilgisi, her linkin ilk açılış zamanı, PIN'in geri çevrilemez özeti (PIN'in kendisi saklanmaz) ve yanlış PIN deneme sayıları. Kötüye kullanımı önlemek için çekiliş oluşturan bağlantının IP adresi en fazla 1 saat tutulur. Barındırma sağlayıcısı teknik erişim kayıtları tutabilir.",
+        "İşlenen veriler: çekilişin adı ve varsa bütçesi, katılımcı adları, şifreli eşleşme bilgisi, her linkin ilk açılış zamanı, PIN'in geri çevrilemez özeti (PIN'in kendisi saklanmaz) ve yanlış PIN deneme sayıları. Kötüye kullanımı önlemek için çekiliş oluşturan bağlantının IP adresi en fazla 1 saat tutulur. Barındırma sağlayıcısı teknik erişim kayıtları tutabilir.",
         "Kimin kime çıktığı, yalnızca o kişinin linkindeki anahtarla çözülebilen şekilde şifreli saklanır. Amaç, siteyi işleten dahil kimsenin eşleşmeleri görmemesidir.",
         "Amaç ve hukuki sebep: veriler yalnızca çekiliş hizmetini sunmak ve kötüye kullanımı önlemek için, hizmetin ifası ve meşru menfaat kapsamında işlenir. Pazarlama ya da profilleme amacıyla kullanılmaz, satılmaz.",
         "Saklama süresi: her çekiliş oluşturulduktan 60 gün sonra kendiliğinden silinir. Organizatör çekilişi istediği an yönetim sayfasından silebilir.",
@@ -116,7 +116,7 @@ const en: Kosullar = {
     {
       baslik: "5. Personal data (GDPR and Turkish KVKK)",
       paragraflar: [
-        "Data processed: the draw name, participant names, the encrypted match, the time each link was first opened, a one-way hash of the PIN (the PIN itself is not stored) and the number of wrong PIN attempts. To prevent abuse, the IP address of the connection creating a draw is kept for at most 1 hour. The hosting provider may keep technical access logs.",
+        "Data processed: the draw name and budget (if any), participant names, the encrypted match, the time each link was first opened, a one-way hash of the PIN (the PIN itself is not stored) and the number of wrong PIN attempts. To prevent abuse, the IP address of the connection creating a draw is kept for at most 1 hour. The hosting provider may keep technical access logs.",
         "Who drew whom is stored encrypted and can only be decrypted with the key in that person's own link. The aim is that nobody, including the site operator, sees the matches.",
         "Purpose and legal basis: data is processed only to provide the draw and to prevent abuse, on the basis of performing the service and legitimate interest. It is never used for marketing or profiling, and never sold.",
         "Retention: every draw is deleted automatically 60 days after it is created. The organiser can delete a draw at any time from the management page.",

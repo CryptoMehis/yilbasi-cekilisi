@@ -21,7 +21,10 @@ function ReklamCercevesi({ baslik, className }: { baslik: string; className: str
   );
 }
 
-/** Geniş ekranda sağda ve solda sabit sütun (160×600), dar ekranda alt bilginin üstünde tek bant. */
+/**
+ * Geniş ekranda sağda ve solda 160×600 sütun (sayfayla birlikte kayar), dar ekranda alt
+ * bilginin üstünde tek bant.
+ */
 export function ReklamAlanlari({ m, yer }: { m: Sozluk; yer: "yanlar" | "alt" }) {
   if (yer === "alt") {
     return (
@@ -30,13 +33,14 @@ export function ReklamAlanlari({ m, yer }: { m: Sozluk; yer: "yanlar" | "alt" })
       </aside>
     );
   }
-  const konum = "calc(50% - 280px - 40px - 160px)";
+  // İçerik sütunundan 120px uzakta, ekran kenarına en az 24px.
+  const konum = "max(1.5rem, calc(50% - 280px - 120px - 160px))";
   return (
     <>
-      <aside aria-label={m.reklam.iframeBaslik} className="fixed top-24 hidden xl:block" style={{ left: konum }}>
+      <aside aria-label={m.reklam.iframeBaslik} className="absolute top-24 hidden xl:block" style={{ left: konum }}>
         <ReklamCercevesi baslik={m.reklam.iframeBaslik} className="h-[600px] w-[160px]" />
       </aside>
-      <aside aria-label={m.reklam.iframeBaslik} className="fixed top-24 hidden xl:block" style={{ right: konum }}>
+      <aside aria-label={m.reklam.iframeBaslik} className="absolute top-24 hidden xl:block" style={{ right: konum }}>
         <ReklamCercevesi baslik={m.reklam.iframeBaslik} className="h-[600px] w-[160px]" />
       </aside>
     </>

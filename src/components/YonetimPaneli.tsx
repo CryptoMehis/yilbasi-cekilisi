@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { hashOku, kisiLinki, postJson } from "@/lib/istemci";
+import { butceYaz } from "@/lib/butce";
 import { useDil } from "./DilSaglayici";
 import type { YonetimGorunumu } from "@/lib/servis";
 
@@ -14,7 +15,7 @@ type Durum =
 
 export function YonetimPaneli({ cekilisId }: { cekilisId: string }) {
   const router = useRouter();
-  const { m } = useDil();
+  const { m, dil } = useDil();
   const [durum, setDurum] = useState<Durum>({ tur: "yukleniyor" });
   const [kopyalanan, setKopyalanan] = useState<string | null>(null);
   const [paylasilabilir, setPaylasilabilir] = useState(false);
@@ -81,6 +82,11 @@ export function YonetimPaneli({ cekilisId }: { cekilisId: string }) {
         <p className="mt-3 text-lg text-kagit/85">
           {m.panel.ozet(veri.katilimcilar.length, acilan)}
         </p>
+        {veri.butce && (
+          <p className="mt-2 text-lg">
+            {m.butceEtiket}: <strong className="font-bold text-altin">{butceYaz(veri.butce, dil)}</strong>
+          </p>
+        )}
       </header>
 
       <p className="rounded-sm border-l-4 border-altin bg-cam-koyu px-4 py-3">

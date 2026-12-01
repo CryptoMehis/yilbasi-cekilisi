@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { SINIR, type HataKodu } from "@/lib/dogrulama";
+import { PARA_BIRIMLERI, SINIR, type HataKodu, type ParaBirimi } from "@/lib/dogrulama";
 import { postJson, yonetimLinki } from "@/lib/istemci";
 import { useDil } from "./DilSaglayici";
 
@@ -10,15 +10,20 @@ type Satir = { id: number; ad: string };
 type Cift = { a: number; b: number };
 
 let sayac = 0;
+/** Boş alan bütçesiz demek; aksi halde tam sayı. */
+const tutar = (s: string): number | null => (s.trim() === "" ? null : Number(s));
 const yeniSatir = (ad = ""): Satir => ({ id: ++sayac, ad });
 
 export function OlusturmaFormu() {
-  const { m } = useDil();
+  const { m, dil } = useDil();
   const [baslik, setBaslik] = useState("");
   const [satirlar, setSatirlar] = useState<Satir[]>(() => [yeniSatir(), yeniSatir(), yeniSatir()]);
   const [ciftler, setCiftler] = useState<Cift[]>([]);
   const [secA, setSecA] = useState<number | "">("");
   const [secB, setSecB] = useState<number | "">("");
+  const [butceAlt, setButceAlt] = useState("");
+  const [butceUst, setButceUst] = useState("");
+  const [para, setPara] = useState<ParaBirimi>(dil === "tr" ? "TRY" : "USD");
   const [hata, setHata] = useState<string | null>(null);
   const [gonderiliyor, setGonderiliyor] = useState(false);
   const gonderimKilidi = useRef(false);
@@ -66,7 +71,12 @@ export function OlusturmaFormu() {
     try {
       const { veri } = await postJson<{ cekilisId?: string; yonetimAnahtari?: string; hata?: HataKodu | "imkansiz" | "sinir" }>(
         "/api/cekilis",
-        { baslik, isimler: kullanilan.map((s) => s.ad), yasaklar },
+        {
+          baslik,
+          isimler: kullanilan.map((s) => s.ad),
+          yasaklar,
+          butce: { alt: tutar(butceAlt), ust: tutar(butceUst), para },
+        },
       );
       if (veri.cekilisId && veri.yonetimAnahtari) {
         location.assign(yonetimLinki(veri.cekilisId, veri.yonetimAnahtari));
@@ -191,6 +201,42 @@ export function OlusturmaFormu() {
             ))}
           </ul>
         )}
+      </fieldset>
+
+      <fieldset>
+        <legend className="text-xl font-bold">{m.form.butce}</legend>
+        <p className="mt-1 text-sm text-kagit/70">{m.form.butceAciklama}</p>
+        <div className="mt-4 grid grid-cols-[1fr_1fr_auto] items-end gap-2">
+          {[
+            { deger: butceAlt, ayarla: setButceAlt, etiket: m.form.butceAlt },
+            { deger: butceUst, ayarla: setButceUst, etiket: m.form.butceUst },
+          ].map(({ deger, ayarla, etiket }) => (
+            <label key={etiket} className="block min-w-0">
+              <span className="mb-1 block text-sm text-kagit/80">{etiket}</span>
+              <input
+                value={deger}
+                onChange={(e) => ayarla(e.target.value.replace(/[^0-9]/g, "").slice(0, 8))}
+                inputMode="numeric"
+                placeholder="—"
+                className="w-full rounded-sm border border-kagit/30 bg-transparent px-3 py-2 text-lg placeholder:text-kagit/40"
+              />
+            </label>
+          ))}
+          <label className="block">
+            <span className="mb-1 block text-sm text-kagit/80">{m.form.paraBirimi}</span>
+            <select
+              value={para}
+              onChange={(e) => setPara(e.target.value as ParaBirimi)}
+              className="rounded-sm border border-kagit/30 bg-cam-koyu px-2 py-2.5"
+            >
+              {PARA_BIRIMLERI.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </fieldset>
 
       {hata && (

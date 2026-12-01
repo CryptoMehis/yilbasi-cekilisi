@@ -1,9 +1,12 @@
+import type { Butce } from "../dogrulama";
+
 export type CekilisKaydi = {
   id: string;
   baslik: string;
   olusturma: string;
   yonetimHash: string;
   katilimcilar: string[];
+  butce: Butce | null;
 };
 
 export type KatilimciKaydi = {

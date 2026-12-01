@@ -23,6 +23,7 @@ function ornek(kisi = 3): { c: CekilisKaydi; k: KatilimciKaydi[] } {
     olusturma: "2026-12-01T10:00:00.000Z",
     yonetimHash: "yhash",
     katilimcilar: k.map((x) => x.id),
+    butce: { alt: 300, ust: null, para: "EUR" },
   };
   return { c, k };
 }
@@ -39,6 +40,14 @@ export function depoSozlesmesi(ad: string, yeniDepo: () => Depo) {
       expect(await d.cekilisGetir(c.id)).toEqual(c);
       expect(await d.katilimciGetir(k[0].id)).toEqual(k[0]);
       expect(await d.katilimcilariGetir([k[1].id, "yok", k[2].id])).toEqual([k[1], null, k[2]]);
+    });
+
+    it("bütçesiz çekiliş null bütçeyle geri gelir", async () => {
+      const d = yeniDepo();
+      const { c, k } = ornek();
+      const butcesiz = { ...c, butce: null };
+      await d.kaydet(butcesiz, k);
+      expect(await d.cekilisGetir(c.id)).toEqual(butcesiz);
     });
 
     it("bilinmeyen kimlik null", async () => {

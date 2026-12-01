@@ -28,7 +28,7 @@ yayında. Başkaları da tek tıkla kendi kopyasını kurabilmeli.
 
 ## Hedef dışı
 
-- Dilek listesi, bütçe, tarih, not alanları.
+- Dilek listesi, tarih, not alanları. (Bütçe sonradan eklendi, kullanıcı isteği: isteğe bağlı alt/üst tutar + para birimi; kâğıtta ve panelde görünür.)
 - PIN sıfırlama / kurtarma. PIN'i ve ismi unutan olursa organizatör yeni
   çekiliş yapar (herkese yeni link).
 - E-posta/SMS gönderimi, kullanıcı hesabı, özel alan adı.

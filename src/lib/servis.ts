@@ -1,5 +1,5 @@
 import type { CekilisKaydi, Depo, KatilimciKaydi } from "./depo/tipler";
-import { pinGecerli, type CekilisGirdisi } from "./dogrulama";
+import { pinGecerli, type Butce, type CekilisGirdisi } from "./dogrulama";
 import { eslestir } from "./eslestir";
 import {
   ALICI_DOLGU,
@@ -16,6 +16,7 @@ import { randomInt } from "node:crypto";
 
 export type YonetimGorunumu = {
   baslik: string;
+  butce: Butce | null;
   olusturma: string;
   katilimcilar: { id: string; ad: string; anahtar: string; acilis: string | null }[];
 };
@@ -26,7 +27,15 @@ export type AcSonucu =
   | { durum: "gecersiz" }
   | { durum: "pin-belirle"; baslik: string }
   | { durum: "pin-gerekli"; baslik: string; acilis: string; toplamYanlis: number }
-  | { durum: "goster"; baslik: string; alici: string; acilis: string; toplamYanlis: number; ilkKez: boolean }
+  | {
+      durum: "goster";
+      baslik: string;
+      alici: string;
+      acilis: string;
+      toplamYanlis: number;
+      ilkKez: boolean;
+      butce: Butce | null;
+    }
   | { durum: "yanlis"; toplamYanlis: number; bekleme: number | null }
   | { durum: "bekle"; bitis: number }
   | { durum: "pin-bicim" };
@@ -76,6 +85,7 @@ export async function cekilisOlustur(
     olusturma: simdi.toISOString(),
     yonetimHash: ozet(yonetimAnahtari),
     katilimcilar: katilimcilar.map((k) => k.id),
+    butce: g.butce,
   };
   await depo.kaydet(cekilis, katilimcilar);
   return { tamam: true, cekilisId, yonetimAnahtari };
@@ -105,7 +115,7 @@ export async function yonetimGetir(
       acilis: k.acilis,
     });
   }
-  return { baslik: c.baslik, olusturma: c.olusturma, katilimcilar };
+  return { baslik: c.baslik, butce: c.butce, olusturma: c.olusturma, katilimcilar };
 }
 
 export async function cekilisSil(depo: Depo, cekilisId: string, yonetimAnahtari: string): Promise<boolean> {
@@ -129,6 +139,7 @@ export async function linkAc(depo: Depo, i: AcIstegi, simdi: Date): Promise<AcSo
     acilis,
     toplamYanlis,
     ilkKez,
+    butce: c.butce,
   });
   const pinGerekli = (x: KatilimciKaydi): AcSonucu => ({
     durum: "pin-gerekli",

@@ -61,6 +61,7 @@ function cekilisCoz(h: Record<string, string> | null, id: string): CekilisKaydi 
     olusturma: h.olusturma ?? "",
     yonetimHash: h.yonetimHash ?? "",
     katilimcilar: JSON.parse(h.katilimcilar ?? "[]") as string[],
+    butce: h.butce ? (JSON.parse(h.butce) as CekilisKaydi["butce"]) : null,
   };
 }
 
@@ -111,6 +112,7 @@ export class RedisDepo implements Depo {
       olusturma: c.olusturma,
       yonetimHash: c.yonetimHash,
       katilimcilar: JSON.stringify(c.katilimcilar),
+      butce: c.butce ? JSON.stringify(c.butce) : "",
     });
     tx.expire(cAnahtar(c.id), TTL_SN);
     for (const x of k) {

@@ -3,12 +3,19 @@ export const SINIR = {
   enCokKisi: 50,
   isimUzunluk: 40,
   baslikUzunluk: 60,
+  butceUst: 10_000_000,
 } as const;
+
+export const PARA_BIRIMLERI = ["TRY", "USD", "EUR", "GBP"] as const;
+export type ParaBirimi = (typeof PARA_BIRIMLERI)[number];
+/** Organizatörün isteğe bağlı bütçesi; uçlardan biri boş olabilir. */
+export type Butce = { alt: number | null; ust: number | null; para: ParaBirimi };
 
 export type CekilisGirdisi = {
   baslik: string;
   isimler: string[];
   yasaklar: [number, number][];
+  butce: Butce | null;
 };
 
 export type HataKodu =
@@ -19,7 +26,8 @@ export type HataKodu =
   | "isim-uzun"
   | "isim-tekrar"
   | "baslik-uzun"
-  | "yasak-gecersiz";
+  | "yasak-gecersiz"
+  | "butce-gecersiz";
 
 export type DogrulamaSonucu =
   | { tamam: true; deger: CekilisGirdisi }
@@ -43,9 +51,25 @@ function tamSayiMi(x: unknown): x is number {
   return typeof x === "number" && Number.isInteger(x);
 }
 
+function butceDogrula(ham: unknown): { tamam: true; deger: Butce | null } | { tamam: false } {
+  if (ham === undefined || ham === null) return { tamam: true, deger: null };
+  if (typeof ham !== "object" || Array.isArray(ham)) return { tamam: false };
+  const { alt, ust, para } = ham as Record<string, unknown>;
+  const tutar = (x: unknown): number | null | false =>
+    x === undefined || x === null ? null : tamSayiMi(x) && x >= 0 && x <= SINIR.butceUst ? x : false;
+  const a = tutar(alt);
+  const u = tutar(ust);
+  if (a === false || u === false) return { tamam: false };
+  const p = para === undefined ? "TRY" : para;
+  if (!PARA_BIRIMLERI.includes(p as ParaBirimi)) return { tamam: false };
+  if (a !== null && u !== null && a > u) return { tamam: false };
+  if (a === null && u === null) return { tamam: true, deger: null };
+  return { tamam: true, deger: { alt: a, ust: u, para: p as ParaBirimi } };
+}
+
 export function girdiyiDogrula(ham: unknown): DogrulamaSonucu {
   if (typeof ham !== "object" || ham === null) return { tamam: false, hata: "bicim" };
-  const { baslik, isimler, yasaklar } = ham as Record<string, unknown>;
+  const { baslik, isimler, yasaklar, butce } = ham as Record<string, unknown>;
 
   if (baslik !== undefined && typeof baslik !== "string") return { tamam: false, hata: "bicim" };
   if (!Array.isArray(isimler) || !isimler.every((i) => typeof i === "string")) {
@@ -87,5 +111,8 @@ export function girdiyiDogrula(ham: unknown): DogrulamaSonucu {
     ciftler.push([k, b2]);
   }
 
-  return { tamam: true, deger: { baslik: temizBaslik, isimler: temizIsimler, yasaklar: ciftler } };
+  const b = butceDogrula(butce);
+  if (!b.tamam) return { tamam: false, hata: "butce-gecersiz" };
+
+  return { tamam: true, deger: { baslik: temizBaslik, isimler: temizIsimler, yasaklar: ciftler, butce: b.deger } };
 }

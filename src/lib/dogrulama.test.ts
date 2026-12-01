@@ -13,7 +13,7 @@ describe("girdiyiDogrula", () => {
     const s = girdiyiDogrula({ baslik: "  Okul 2026 ", isimler: [" Ayşe ", "Mehmet  Can", "Zeynep"], yasaklar: [[0, 1]] });
     expect(s).toEqual({
       tamam: true,
-      deger: { baslik: "Okul 2026", isimler: ["Ayşe", "Mehmet Can", "Zeynep"], yasaklar: [[0, 1]] },
+      deger: { baslik: "Okul 2026", isimler: ["Ayşe", "Mehmet Can", "Zeynep"], yasaklar: [[0, 1]], butce: null },
     });
   });
 
@@ -57,6 +57,41 @@ describe("girdiyiDogrula", () => {
   it("biçimsiz girdi", () => {
     for (const ham of [null, "x", 5, {}, { isimler: "a", yasaklar: [] }, { isimler: uc }, { isimler: [1, 2, 3], yasaklar: [] }, { baslik: 5, isimler: uc, yasaklar: [] }]) {
       expect(hata(ham)).toBe("bicim");
+    }
+  });
+});
+
+describe("bütçe", () => {
+  const temel = { isimler: uc, yasaklar: [] };
+  const butce = (b: unknown) => {
+    const s = girdiyiDogrula({ ...temel, butce: b });
+    return s.tamam ? s.deger.butce : s.hata;
+  };
+
+  it("bütçe yoksa ya da iki uç da boşsa null", () => {
+    expect(butce(undefined)).toBeNull();
+    expect(butce(null)).toBeNull();
+    expect(butce({ alt: null, ust: null, para: "TRY" })).toBeNull();
+  });
+
+  it("alt ve üst tutar, para birimi varsayılanı TRY", () => {
+    expect(butce({ alt: 300, ust: 500 })).toEqual({ alt: 300, ust: 500, para: "TRY" });
+    expect(butce({ alt: 300, para: "EUR" })).toEqual({ alt: 300, ust: null, para: "EUR" });
+    expect(butce({ ust: 1000, para: "USD" })).toEqual({ alt: null, ust: 1000, para: "USD" });
+    expect(butce({ alt: 0, ust: 0 })).toEqual({ alt: 0, ust: 0, para: "TRY" });
+  });
+
+  it("geçersiz bütçeler", () => {
+    for (const b of [
+      { alt: 500, ust: 300 },
+      { alt: -1 },
+      { ust: 10_000_001 },
+      { alt: 12.5 },
+      { alt: "300" },
+      { alt: 300, para: "JPY" },
+      "300",
+    ]) {
+      expect(butce(b), JSON.stringify(b)).toBe("butce-gecersiz");
     }
   });
 });

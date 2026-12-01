@@ -14,6 +14,7 @@ const BES: CekilisGirdisi = {
     [0, 1],
     [2, 3],
   ],
+  butce: { alt: 300, ust: 500, para: "TRY" },
 };
 
 async function kur(g: CekilisGirdisi = BES) {
@@ -51,7 +52,7 @@ describe("cekilisOlustur", () => {
 
   it("imkânsız kısıtta hata verir ve hiçbir şey yazmaz", async () => {
     const depo = new BellekDepo();
-    const s = await cekilisOlustur(depo, { baslik: "", isimler: ["A", "B", "C"], yasaklar: [[0, 1]] }, SIMDI);
+    const s = await cekilisOlustur(depo, { baslik: "", isimler: ["A", "B", "C"], yasaklar: [[0, 1]], butce: null }, SIMDI);
     expect(s).toEqual({ tamam: false, hata: "imkansiz" });
     expect((depo as unknown as { cekilisler: Map<string, unknown> }).cekilisler.size).toBe(0);
   });
@@ -70,6 +71,7 @@ describe("yonetimGetir", () => {
   it("doğru anahtarla isimleri, anahtarları ve durumları verir; alıcıyı vermez", async () => {
     const { yonetim } = await kur();
     expect(yonetim.baslik).toBe("Okul 2026");
+    expect(yonetim.butce).toEqual({ alt: 300, ust: 500, para: "TRY" });
     expect(yonetim.katilimcilar.map((k) => k.ad).sort()).toEqual([...BES.isimler].sort());
     for (const k of yonetim.katilimcilar) {
       expect(Object.keys(k).sort()).toEqual(["acilis", "ad", "anahtar", "id"]);
@@ -112,7 +114,13 @@ describe("linkAc", () => {
       durum: "pin-bicim",
     });
     const s = await linkAc(depo, { katilimciId: k.id, anahtar: k.anahtar, yeniPin: "0420" }, SIMDI);
-    expect(s).toMatchObject({ durum: "goster", ilkKez: true, acilis: SIMDI.toISOString(), toplamYanlis: 0 });
+    expect(s).toMatchObject({
+      durum: "goster",
+      ilkKez: true,
+      acilis: SIMDI.toISOString(),
+      toplamYanlis: 0,
+      butce: { alt: 300, ust: 500, para: "TRY" },
+    });
   });
 
   it("sonraki açılış: açılış zamanıyla PIN ister, PIN değiştirilemez", async () => {

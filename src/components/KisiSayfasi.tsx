@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { hashOku, postJson } from "@/lib/istemci";
+import { butceYaz } from "@/lib/butce";
 import { yanitiIsle, type Ekran } from "@/lib/kisiEkrani";
 import type { AcSonucu } from "@/lib/servis";
 import { useDil } from "./DilSaglayici";
@@ -11,7 +12,7 @@ const pinAlani =
   "w-full rounded-sm bg-kagit px-4 py-3 text-center text-3xl tracking-[0.5em] text-murekkep placeholder:text-murekkep/30";
 
 export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
-  const { m } = useDil();
+  const { m, dil } = useDil();
   const [ekran, setEkran] = useState<Ekran>({ tur: "yukleniyor" });
   const [pin, setPin] = useState("");
   const [pin2, setPin2] = useState("");
@@ -95,6 +96,11 @@ export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
           <p className="mt-2 break-words font-el text-6xl font-bold leading-tight text-nar sm:text-7xl">
             {sonuc.alici}
           </p>
+          {sonuc.butce && (
+            <p className="mt-4 text-base text-murekkep/80">
+              {m.butceEtiket}: <strong className="font-bold text-murekkep">{butceYaz(sonuc.butce, dil)}</strong>
+            </p>
+          )}
         </div>
         {sonuc.ilkKez ? (
           <p className="rounded-sm border-l-4 border-altin bg-cam-koyu px-4 py-3">{m.ilkAcilisNotu}</p>

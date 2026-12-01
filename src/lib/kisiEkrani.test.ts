@@ -33,7 +33,7 @@ describe("yanitiIsle", () => {
   it("isim gösterildikten sonra gelen geç bir pin-gerekli yanıtı ekranı değiştirmez", () => {
     const goster: Ekran = {
       tur: "goster",
-      sonuc: { durum: "goster", baslik: "", alici: "Zeynep", acilis: "x", toplamYanlis: 0, ilkKez: true },
+      sonuc: { durum: "goster", baslik: "", alici: "Zeynep", acilis: "x", toplamYanlis: 0, ilkKez: true, butce: null },
     };
     const s = yanitiIsle(goster, {
       durumKodu: 200,

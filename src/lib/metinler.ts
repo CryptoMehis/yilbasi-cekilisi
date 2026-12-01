@@ -25,6 +25,7 @@ const tr = {
     "isim-tekrar": "Aynı isim iki kez yazılmış. Birini değiştir, örneğin soyadının baş harfini ekle.",
     "baslik-uzun": "Başlık en fazla 60 karakter olabilir.",
     "yasak-gecersiz": "Eşleşmemesi gereken çiftlerden biri hatalı. Listeden kaldırıp yeniden ekle.",
+    "butce-gecersiz": "Bütçe geçersiz. Tutarlar 0 ile 10.000.000 arasında tam sayı olmalı ve en az tutar en çok tutardan büyük olmamalı.",
     imkansiz: "Bu kısıtlarla çekiliş yapılamıyor. Birkaç kısıtı kaldırıp tekrar dene.",
     sinir: "Bu bağlantıdan çok fazla çekiliş oluşturuldu. Bir saat sonra tekrar dene.",
     ag: "Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene.",
@@ -56,6 +57,11 @@ const tr = {
     cekilisiYap: "Çekilişi yap",
     cekiliyor: "Çekiliyor…",
     sonraNot: "Sonra her kişiye özel bir link alacaksın. Kimin kime çıktığını sen de göremezsin.",
+    butce: "Bütçe (isteğe bağlı)",
+    butceAciklama: "Herkes hediyesini bu aralıkta alır. Birini boş bırakabilirsin.",
+    butceAlt: "En az",
+    butceUst: "En çok",
+    paraBirimi: "Para birimi",
     onay: ["Çekilişi yaparak ", "kullanım şartlarını", " kabul etmiş ve listedeki herkesin katılmayı kabul ettiğini onaylamış olursun."],
   },
   panel: {
@@ -80,6 +86,7 @@ const tr = {
   },
 
   aliciBaslik: "Hediye alacağın kişi",
+  butceEtiket: "Bütçe",
   ilkAcilisNotu: "İsmi not al — PIN'i unutursan kurtarılamaz.",
   oncedenAcildi: (tarih: string) =>
     `Bu link ilk kez ${tarih} tarihinde açıldı. Sen açmadıysan organizatöre haber ver.`,
@@ -123,6 +130,7 @@ const en: Sozluk = {
     "isim-tekrar": "The same name appears twice. Change one, for example by adding a surname initial.",
     "baslik-uzun": "The title can be up to 60 characters.",
     "yasak-gecersiz": "One of the excluded pairs is invalid. Remove it and add it again.",
+    "butce-gecersiz": "Invalid budget. Amounts must be whole numbers from 0 to 10,000,000, and the minimum cannot exceed the maximum.",
     imkansiz: "No draw is possible with these exclusions. Remove a few and try again.",
     sinir: "Too many draws were created from this connection. Try again in an hour.",
     ag: "Could not reach the server. Check your connection and try again.",
@@ -154,6 +162,11 @@ const en: Sozluk = {
     cekilisiYap: "Make the draw",
     cekiliyor: "Drawing…",
     sonraNot: "Next you get a private link for each person. You will not see who drew whom either.",
+    butce: "Budget (optional)",
+    butceAciklama: "Everyone buys a gift within this range. You can leave one end empty.",
+    butceAlt: "Minimum",
+    butceUst: "Maximum",
+    paraBirimi: "Currency",
     onay: ["By making the draw you accept the ", "terms of use", " and confirm that everyone on the list agreed to take part."],
   },
   panel: {
@@ -178,6 +191,7 @@ const en: Sozluk = {
   },
 
   aliciBaslik: "You are buying a gift for",
+  butceEtiket: "Budget",
   ilkAcilisNotu: "Write the name down — a forgotten PIN cannot be recovered.",
   oncedenAcildi: (tarih: string) =>
     `This link was first opened on ${tarih}. If that was not you, tell the organiser.`,
