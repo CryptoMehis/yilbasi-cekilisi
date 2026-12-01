@@ -15,17 +15,21 @@ function Sekil({ p }: { p: Parca }) {
   );
 }
 
-/** Sayfa ilk açıldığında bir kez: konfeti, kar tanesi ve küçük hediyeler etrafa dağılır. */
-export function Kutlama() {
+/**
+ * Bileşen ekrana geldiğinde bir kez: konfeti, kar tanesi ve küçük hediyeler etrafa dağılır.
+ * Sayfa açılışında (layout) ve kâğıttaki isim göründüğünde (kişi sayfası) kullanılır.
+ * `baslangic`: patlamanın başlaması için beklenecek süre (ms).
+ */
+export function Kutlama({ baslangic = 0 }: { baslangic?: number }) {
   const [parcalar, setParcalar] = useState<Parca[]>([]);
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- rastgele parçalar yalnız istemcide üretilir
     setParcalar(parcalarUret(ADET));
-    const sayac = setTimeout(() => setParcalar([]), 4200);
+    const sayac = setTimeout(() => setParcalar([]), 4200 + baslangic);
     return () => clearTimeout(sayac);
-  }, []);
+  }, [baslangic]);
 
   if (parcalar.length === 0) return null;
   return (
@@ -41,7 +45,7 @@ export function Kutlama() {
               "--dusus": `${p.dusus}vh`,
               "--donus": `${p.donus}deg`,
               animationDuration: `${p.sure}ms`,
-              animationDelay: `${p.gecikme}ms`,
+              animationDelay: `${p.gecikme + baslangic}ms`,
             } as React.CSSProperties
           }
         >

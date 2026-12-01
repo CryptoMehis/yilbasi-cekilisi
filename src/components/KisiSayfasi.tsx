@@ -5,6 +5,7 @@ import { hashOku, postJson } from "@/lib/istemci";
 import { yanitiIsle, type Ekran } from "@/lib/kisiEkrani";
 import type { AcSonucu } from "@/lib/servis";
 import { useDil } from "./DilSaglayici";
+import { Kutlama } from "./Kutlama";
 
 const pinAlani =
   "w-full rounded-sm bg-kagit px-4 py-3 text-center text-3xl tracking-[0.5em] text-murekkep placeholder:text-murekkep/30";
@@ -87,6 +88,8 @@ export function KisiSayfasi({ katilimciId }: { katilimciId: string }) {
     return (
       <div className="space-y-8">
         {sonuc.baslik && <p className="text-lg text-kagit/80">{sonuc.baslik}</p>}
+        {/* İsim göründüğünde ikinci patlama; kâğıt açılmaya başlarken. */}
+        <Kutlama baslangic={350} />
         <div className="kagit-acilis serit px-6 pb-10 pt-6">
           <p className="text-base text-murekkep/70">{m.aliciBaslik}</p>
           <p className="mt-2 break-words font-el text-6xl font-bold leading-tight text-nar sm:text-7xl">
