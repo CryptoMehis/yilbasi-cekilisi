@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-nar: #4a0e1a;
+  --color-nar-koyu: #33080f;
+  --color-nar-acik: #6e1a2b;
+  --color-kagit: #fff8ea;
+  --color-kagit-golge: #ecdfc4;
+  --color-altin: #e3b04b;
+  --color-cam: #1f4d3a;
+  --color-murekkep: #2b1a12;
+  --font-sans: var(--font-bricolage);
+  --font-el: var(--font-caveat);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-nar);
+  color: var(--color-kagit);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-altin);
+  outline-offset: 2px;
+}
+
+/* Bir isim şeridi: torbaya atılan kâğıt parçası. */
+.serit {
+  background: var(--color-kagit);
+  color: var(--color-murekkep);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 var(--color-kagit-golge), 0 6px 14px -8px rgb(0 0 0 / 0.5);
+}
+
+.serit:nth-child(odd) {
+  transform: rotate(-0.4deg);
+}
+
+.serit:nth-child(even) {
+  transform: rotate(0.3deg);
+}
+
+.dugme {
+  background: var(--color-altin);
+  color: var(--color-murekkep);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+}
+
+.dugme:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.dugme-ince {
+  border: 1px solid rgb(255 248 234 / 0.4);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+/* Katlanmış kâğıdın açılışı: sayfadaki tek kendiliğinden hareket. */
+@keyframes kagit-ac {
+  from {
+    transform: perspective(700px) rotateX(-88deg);
+    opacity: 0;
+  }
+  to {
+    transform: perspective(700px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.kagit-acilis {
+  transform-origin: top center;
+  animation: kagit-ac 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kagit-acilis {
+    animation: none;
+  }
 }
