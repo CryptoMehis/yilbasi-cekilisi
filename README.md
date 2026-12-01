@@ -54,6 +54,12 @@ KV_REST_API_TOKEN=
 
 (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` adları da kabul edilir.)
 
+**Reklam alanları:** Geniş ekranda sağda ve solda, telefonda alt bilginin üstünde birer
+iframe vardır. Varsayılan içerik sitenin kendi `/vitrin` sayfasıdır (iletişim e-postası
+`src/lib/reklam.ts` içinde). Gerçek bir reklam adresine geçmek için `REKLAM_URL` ortam
+değişkenini tanımlayın; dış adresler yalıtılmış (sandbox) iframe'de açılır. Kullanım
+şartlarındaki reklam ve çerez bölümlerini de buna göre güncelleyin (`src/lib/kosullar.ts`).
+
 ## Geliştirme
 
 ```bash

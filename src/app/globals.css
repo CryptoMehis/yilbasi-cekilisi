@@ -101,3 +101,33 @@ body::before {
     animation: none;
   }
 }
+
+/* Açılış kutlaması: parçalar ortadan fırlar, savrulur ve yerçekimiyle düşer. */
+@keyframes kutlama {
+  0% {
+    transform: translate(-50%, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1) rotate(calc(var(--donus) * 0.35));
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx) * 1.25), var(--dusus)) scale(1) rotate(var(--donus));
+    opacity: 0;
+  }
+}
+
+.kutlama-parca {
+  position: absolute;
+  left: 50%;
+  top: 30vh;
+  line-height: 1;
+  animation-name: kutlama;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
