@@ -33,7 +33,7 @@ yayında. Başkaları da tek tıkla kendi kopyasını kurabilmeli.
   çekiliş yapar (herkese yeni link).
 - E-posta/SMS gönderimi, kullanıcı hesabı, özel alan adı.
 - Çekilişten sonra düzenleme (değiştirmek = sil + yeniden oluştur).
-- Çoklu dil (yalnız Türkçe; metinler tek dosyada).
+- Ek diller. (Sonradan eklendi, kullanıcı isteği: Türkçe + İngilizce; ilk açılışta tarayıcı dili, sağ üstte düğme, seçim `dil` çerezinde. Metinler `src/lib/metinler.ts`.)
 - Siteyi kuran kişinin bilerek hilesine karşı koruma (aşağıda "Bilinen sınır").
 
 ## Anti-hedefler

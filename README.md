@@ -3,6 +3,9 @@
 Arkadaş grupları için yılbaşı hediye çekilişi. Herkes tam olarak bir kişiye hediye alır ve
 yalnızca **kendi** kime alacağını görür. Organizatör de dahil hiç kimse kimin kime çıktığını göremez.
 
+Site Türkçe ve İngilizce. İlk açılışta tarayıcının diline göre başlar; sağ üstteki düğmeyle
+dil değiştirilir ve seçim hatırlanır.
+
 [![Vercel'e kur](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCryptoMehis%2Fyilbasi-cekilisi&project-name=yilbasi-cekilisi&repository-name=yilbasi-cekilisi&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
 ## Nasıl kullanılır
@@ -78,7 +81,8 @@ A Secret Santa site where nobody, including the organizer, can see who drew whom
 Each person gets a private link; the first opener sets a 4-digit PIN, so peeking
 before the owner is always detected. Assignments are encrypted with a key that lives
 only in the link's `#fragment`. Deploy with the button above (Next.js + Upstash Redis on Vercel).
-The UI is in Turkish.
+The UI is available in English and Turkish: it follows the browser language on first visit,
+and the button in the top-right corner switches and remembers it.
 
 ## Lisans
 

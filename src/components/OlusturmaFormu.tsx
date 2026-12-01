@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { SINIR, type HataKodu } from "@/lib/dogrulama";
 import { postJson, yonetimLinki } from "@/lib/istemci";
-import { HATA_METNI } from "@/lib/metinler";
+import { useDil } from "./DilSaglayici";
 
 type Satir = { id: number; ad: string };
 type Cift = { a: number; b: number };
@@ -12,6 +12,7 @@ let sayac = 0;
 const yeniSatir = (ad = ""): Satir => ({ id: ++sayac, ad });
 
 export function OlusturmaFormu() {
+  const { m } = useDil();
   const [baslik, setBaslik] = useState("");
   const [satirlar, setSatirlar] = useState<Satir[]>(() => [yeniSatir(), yeniSatir(), yeniSatir()]);
   const [ciftler, setCiftler] = useState<Cift[]>([]);
@@ -70,9 +71,9 @@ export function OlusturmaFormu() {
         location.assign(yonetimLinki(veri.cekilisId, veri.yonetimAnahtari));
         return;
       }
-      setHata(HATA_METNI[veri.hata ?? "bicim"] ?? HATA_METNI.bicim);
+      setHata(m.hata[veri.hata ?? "bicim"] ?? m.hata.bicim);
     } catch {
-      setHata(HATA_METNI.ag);
+      setHata(m.hata.ag);
     }
     gonderimKilidi.current = false;
     setGonderiliyor(false);
@@ -81,19 +82,19 @@ export function OlusturmaFormu() {
   return (
     <form onSubmit={gonder} className="space-y-10">
       <label className="block">
-        <span className="block text-sm text-kagit/80">Çekilişin adı (isteğe bağlı)</span>
+        <span className="block text-sm text-kagit/80">{m.form.cekilisAdi}</span>
         <input
           value={baslik}
           onChange={(e) => setBaslik(e.target.value)}
           maxLength={SINIR.baslikUzunluk}
-          placeholder="Okul arkadaşları 2026"
+          placeholder={m.form.cekilisAdiOrnek}
           className="mt-2 w-full rounded-sm border border-kagit/30 bg-transparent px-3 py-2 text-lg placeholder:text-kagit/40"
         />
       </label>
 
       <fieldset>
-        <legend className="text-xl font-bold">Kimler var?</legend>
-        <p className="mt-1 text-sm text-kagit/70">Her satıra bir kişi. Enter yeni satır açar.</p>
+        <legend className="text-xl font-bold">{m.form.kimlerVar}</legend>
+        <p className="mt-1 text-sm text-kagit/70">{m.form.kimlerVarAciklama}</p>
         <ul className="mt-4 space-y-2">
           {satirlar.map((s, i) => (
             <li key={s.id} className="serit flex items-center gap-2 px-3 py-1">
@@ -106,8 +107,8 @@ export function OlusturmaFormu() {
                 }}
                 value={s.ad}
                 maxLength={SINIR.isimUzunluk}
-                aria-label={`${i + 1}. kişinin adı`}
-                placeholder={`${i + 1}. kişi`}
+                aria-label={m.form.kisiAdi(i + 1)}
+                placeholder={m.form.kisiYer(i + 1)}
                 onChange={(e) => setSatirlar((x) => x.map((y) => (y.id === s.id ? { ...y, ad: e.target.value } : y)))}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
@@ -121,7 +122,7 @@ export function OlusturmaFormu() {
                 <button
                   type="button"
                   onClick={() => satirSil(s.id)}
-                  aria-label={`${s.ad || `${i + 1}. kişi`} satırını sil`}
+                  aria-label={m.form.satirSil(s.ad || m.form.kisiYer(i + 1))}
                   className="shrink-0 px-2 text-2xl leading-none text-murekkep/50 hover:text-nar"
                 >
                   ×
@@ -132,20 +133,20 @@ export function OlusturmaFormu() {
         </ul>
         {satirlar.length < SINIR.enCokKisi && (
           <button type="button" onClick={() => satirEkle()} className="dugme-ince mt-4">
-            Kişi ekle
+            {m.form.kisiEkle}
           </button>
         )}
       </fieldset>
 
       <fieldset>
-        <legend className="text-xl font-bold">Birbirine çıkmasın</legend>
+        <legend className="text-xl font-bold">{m.form.cikmasin}</legend>
         <p className="mt-1 text-sm text-kagit/70">
-          Sevgililer, kardeşler… Seçtiğin iki kişi iki yönde de birbirine çıkmaz.
+          {m.form.cikmasinAciklama}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           {[
-            { deger: secA, ayarla: setSecA, etiket: "Birinci kişi" },
-            { deger: secB, ayarla: setSecB, etiket: "İkinci kişi" },
+            { deger: secA, ayarla: setSecA, etiket: m.form.birinciKisi },
+            { deger: secB, ayarla: setSecB, etiket: m.form.ikinciKisi },
           ].map(({ deger, ayarla, etiket }, i) => (
             <select
               key={etiket}
@@ -154,7 +155,7 @@ export function OlusturmaFormu() {
               onChange={(e) => ayarla(e.target.value === "" ? "" : Number(e.target.value))}
               className="min-w-0 flex-1 rounded-sm border border-kagit/30 bg-cam-koyu px-2 py-2"
             >
-              <option value="">{i === 0 ? "Kişi seç" : "ile"}</option>
+              <option value="">{i === 0 ? m.form.kisiSec : m.form.ile}</option>
               {dolu.map((s) => (
                 <option key={s.id} value={s.id}>
                   {s.ad.trim()}
@@ -168,7 +169,7 @@ export function OlusturmaFormu() {
             disabled={secA === "" || secB === "" || secA === secB}
             className="dugme-ince disabled:opacity-40"
           >
-            Ekle
+            {m.form.ekle}
           </button>
         </div>
         {ciftler.length > 0 && (
@@ -176,14 +177,14 @@ export function OlusturmaFormu() {
             {ciftler.map((c) => (
               <li key={`${c.a}-${c.b}`} className="flex items-center justify-between gap-2 border-b border-kagit/15 py-1">
                 <span>
-                  {adi(c.a) || "?"} ve {adi(c.b) || "?"}
+                  {m.form.cift(adi(c.a) || "?", adi(c.b) || "?")}
                 </span>
                 <button
                   type="button"
                   onClick={() => setCiftler((x) => x.filter((y) => y !== c))}
                   className="text-sm text-kagit/70 underline"
                 >
-                  Kaldır
+                  {m.form.kaldir}
                 </button>
               </li>
             ))}
@@ -199,10 +200,10 @@ export function OlusturmaFormu() {
 
       <div>
         <button type="submit" disabled={gonderiliyor} className="dugme text-lg">
-          {gonderiliyor ? "Çekiliyor…" : "Çekilişi yap"}
+          {gonderiliyor ? m.form.cekiliyor : m.form.cekilisiYap}
         </button>
         <p className="mt-3 text-sm text-kagit/70">
-          Sonra her kişiye özel bir link alacaksın. Kimin kime çıktığını sen de göremezsin.
+          {m.form.sonraNot}
         </p>
       </div>
     </form>
