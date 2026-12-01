@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Caveat } from "next/font/google";
 import { DilDugmesi } from "@/components/DilDugmesi";
 import { DilSaglayici } from "@/components/DilSaglayici";
+import { ReklamAlanlari } from "@/components/ReklamAlanlari";
 import { aktifDil } from "@/lib/dil-sunucu";
 import { sozluk } from "@/lib/metinler";
 import "./globals.css";
@@ -36,7 +37,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <header className="mx-auto flex w-full max-w-[560px] justify-end px-4 pt-4">
             <DilDugmesi />
           </header>
+          <ReklamAlanlari m={m} yer="yanlar" />
           <main className="mx-auto w-full max-w-[560px] flex-1 px-4 py-8 sm:py-12">{children}</main>
+          <ReklamAlanlari m={m} yer="alt" />
           <footer className="mx-auto w-full max-w-[560px] px-4 pb-8 text-sm text-kagit/60">
             <a className="underline" href="https://github.com/CryptoMehis/yilbasi-cekilisi">
               {m.kaynakKodu}

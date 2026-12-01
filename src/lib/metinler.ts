@@ -97,6 +97,7 @@ const tr = {
   tekrarEtiket: "Tekrar",
   kagidiAc: "Kâğıdı aç",
   pinGirBaslik: "PIN'ini gir",
+  reklam: { etiket: "Reklam alanı", metin: "Reklam için lütfen iletişime geçiniz", iframeBaslik: "Reklam" },
 };
 
 export type Sozluk = typeof tr;
@@ -192,6 +193,7 @@ const en: Sozluk = {
   tekrarEtiket: "Again",
   kagidiAc: "Open the slip",
   pinGirBaslik: "Enter your PIN",
+  reklam: { etiket: "Advertising space", metin: "For advertising, please contact", iframeBaslik: "Advertisement" },
 };
 
 export function sozluk(dil: Dil): Sozluk {

@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       },
       { source: "/k/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/yonet/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Reklam (vitrin) sayfası yalnız kendi sitemizdeki iframe'lerde açılabilir (genel DENY'ı ezer).
+      { source: "/vitrin", headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }] },
     ];
   },
 };
